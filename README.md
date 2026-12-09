@@ -1,42 +1,12 @@
-#  Sentiment Analyzer & Assistant
+# ResponseHelper
 
-An application that analyzes document sentiment and provides AI-powered email assistance
+A Streamlit prototype for text sentiment analysis and help drafting email replies or revisions. The app presents the analysis in a chat interface and includes sentence-level results. It uses Hugging Face Transformers for sentiment analysis and Gemma for text generation.
 
-Another fun little project I made! :3
+- [`app.py`](app.py) contains the interface and text-generation workflow.
+- [`functions/main_function.py`](functions/main_function.py) contains the sentiment analysis.
+- [`evaluation/`](evaluation) contains the evaluation notebook and supporting files.
+- [`requirements.txt`](requirements.txt) lists the Python dependencies.
 
-## Features
+## Setup status
 
-- 📊 Documents sentiment analysis
-- 💬 AI-powered email assistance (rewriting, responding, fixing)
-- 📱 User-friendly chat interface
-- 📈 Detailed sentence-by-sentence sentiment breakdown
-
-## Setup
-
-1. Clone the repository
-2. Install dependencies: (i mightve missed a few here)
-   ```bash
-   pip install streamlit transformers torch huggingface_hub seaborn
-   ```
-3. Set up Hugging Face authentication:
-   - Get your Hugging Face token from https://huggingface.co/settings/tokens
-   - Set it as an environment variable: `HUGGINGFACE_TOKEN=your_token`
-```bash
-echo 'export HUGGINGFACE_TOKEN="your_actual_token_here"' >> ~/.zshrc && source ~/.zshrc
-```
-   - Or add it to Streamlit secrets
-
-## Usage
-
-1. Run the application:
-   ```bash
-   streamlit run app.py
-   ```
-2. Paste your email in the chat to analyze its sentiment
-3. Use follow-up commands like "fix this email" or "make it more professional" for AI assistance
-
-## Dependencies
-
-- Streamlit for the web interface
-- HuggingFace Transformers for sentiment analysis and text generation
-- Google's Gemma-2-2b for assistance
+The Streamlit entry point is `app.py`. Running the full workflow requires a compatible Python and PyTorch setup, access to the model weights, and Hugging Face authentication for gated downloads. The application was not run end to end for this README.
